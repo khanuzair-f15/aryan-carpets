@@ -265,6 +265,39 @@ select.cur{background:transparent;color:inherit;border:1px solid rgba(236,220,20
 .prose ul{padding-left:20px}
 .toast{position:fixed;left:50%;bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--brown);color:var(--warm);padding:15px 30px;font-size:13px;letter-spacing:.14em;z-index:130;transition:transform .5s cubic-bezier(.22,1,.36,1);max-width:92vw;text-align:center}
 .toast.on{transform:translate(-50%,0)}
+/* ---------- WHATSAPP ENQUIRY ---------- */
+.wa-fab{position:fixed;right:22px;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px -8px rgba(18,140,126,.55),0 4px 10px rgba(51,26,28,.18);opacity:0;visibility:hidden;transform:translateY(16px) scale(.92);transition:opacity .45s ease,transform .45s cubic-bezier(.22,1,.36,1),visibility 0s .45s,background .3s}
+.wa-fab svg{width:30px;height:30px;fill:#fff}
+.wa-fab:hover{background:#1fb857}
+.wa-fab.show{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.22,1,.36,1),background .3s}
+.wa-backdrop{position:fixed;inset:0;background:rgba(51,26,28,.38);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s;z-index:105}
+.wa-backdrop.on{opacity:1;visibility:visible;transition:opacity .4s}
+.wa-panel{position:fixed;right:22px;bottom:calc(94px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:110;width:min(368px,calc(100vw - 32px));max-height:min(640px,calc(100dvh - 120px));display:flex;flex-direction:column;background:#EAE0D2;border-radius:18px;overflow:hidden;box-shadow:0 28px 64px -18px rgba(51,26,28,.5);opacity:0;visibility:hidden;transform:translateY(18px) scale(.98);transform-origin:bottom right;transition:opacity .4s ease,transform .45s cubic-bezier(.22,1,.36,1),visibility 0s .45s}
+.wa-panel.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s ease,transform .45s cubic-bezier(.22,1,.36,1)}
+.wa-head{display:flex;align-items:center;gap:12px;background:#075E54;color:#fff;padding:14px 16px;flex:0 0 auto}
+.wa-avatar{width:42px;height:42px;border-radius:50%;background:#128C7E;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:22px;flex:0 0 auto}
+.wa-head-txt{flex:1;min-width:0;line-height:1.3}
+.wa-head-txt strong{display:block;font-weight:500;font-size:16.5px;letter-spacing:.02em}
+.wa-head-txt span{display:block;font-size:12.5px;color:rgba(255,255,255,.85)}
+.wa-close{width:38px;height:38px;border-radius:50%;color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.wa-close:hover{background:rgba(255,255,255,.14)}
+.wa-body{padding:16px 16px 6px;overflow-y:auto}
+.wa-hint{font-size:12px;letter-spacing:.08em;color:#7a665c;text-align:center;margin-bottom:12px}
+.wa-bubble{position:relative;background:#D9FDD3;border-radius:12px;border-top-right-radius:2px;padding:12px 14px;box-shadow:0 1px 2px rgba(51,26,28,.16);margin-left:26px}
+.wa-bubble::after{content:"";position:absolute;top:0;right:-8px;border:4px solid transparent;border-top-color:#D9FDD3;border-left-color:#D9FDD3}
+.wa-bubble textarea{width:100%;border:none;background:transparent;resize:none;font-family:inherit;font-size:15px;font-weight:300;line-height:1.55;color:var(--ink);max-height:220px;overflow-y:auto;padding:0}
+.wa-bubble textarea:focus{outline:none}
+.wa-bubble:focus-within{box-shadow:0 0 0 1.5px var(--antique),0 1px 2px rgba(51,26,28,.16)}
+.wa-notice{margin:14px 2px 4px;background:#FDF6E3;border:1px solid var(--sand);color:#6b5320;font-size:13px;line-height:1.5;padding:10px 12px;border-radius:10px;text-align:center}
+.wa-foot{padding:14px 16px 16px;flex:0 0 auto}
+.wa-continue{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#128C7E;color:#fff;font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:400;padding:16px 20px;border-radius:999px;transition:background .3s}
+.wa-continue svg{width:20px;height:20px;fill:#fff;flex:0 0 auto}
+.wa-continue:hover{background:#0e7568}
+@media(max-width:720px){
+.wa-fab{right:16px;width:54px;height:54px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.wa-fab svg{width:28px;height:28px}
+.wa-panel{left:12px;right:12px;width:auto;max-height:calc(100dvh - 36px);bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
 @media(max-width:1024px){
 .product-row,.grid{grid-template-columns:repeat(2,1fr)}
 .foot-grid{grid-template-columns:1fr 1fr 1fr}
@@ -585,10 +618,33 @@ header{padding:0 12px}
   <div class="modal-card" id="quickCard"></div>
 </div>
 
+<!-- WhatsApp enquiry: floating button + message preview -->
+<button class="wa-fab" id="waFab" type="button" aria-label="Chat with Aryan Carpets on WhatsApp" aria-haspopup="dialog" aria-expanded="false" title="Chat on WhatsApp"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.9-12 1.8-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.9 16.3-34.1 1.8-4.2.9-7.9-.5-11.4-1.4-3.4-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.1-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg></button>
+<div class="wa-backdrop" id="waBackdrop"></div>
+<section class="wa-panel" id="waPanel" role="dialog" aria-modal="true" aria-labelledby="waTitle" aria-hidden="true">
+  <div class="wa-head">
+    <span class="wa-avatar" aria-hidden="true">A</span>
+    <div class="wa-head-txt"><strong id="waTitle">Aryan Carpets</strong><span>Chat with us on WhatsApp</span></div>
+    <button class="wa-close" id="waClose" type="button" aria-label="Close WhatsApp preview">✕</button>
+  </div>
+  <div class="wa-body">
+    <p class="wa-hint">Your message — tap to edit before sending.</p>
+    <div class="wa-bubble"><textarea id="waText" rows="4" aria-label="Your WhatsApp message"></textarea></div>
+    <p class="wa-notice" id="waNotice" role="status" hidden>Preview: the WhatsApp number will be added before launch.</p>
+  </div>
+  <div class="wa-foot">
+    <button class="wa-continue" id="waContinue" type="button"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.9-12 1.8-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.9 16.3-34.1 1.8-4.2.9-7.9-.5-11.4-1.4-3.4-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.1-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>Continue to WhatsApp</button>
+  </div>
+</section>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 "use strict";
+/* WhatsApp enquiry number: add the business number with country code,
+   digits only (e.g. "9198XXXXXXXX"), to go live. Empty = preview only:
+   "Continue to WhatsApp" shows a notice and messages nobody. */
+var WHATSAPP_NUMBER="";
 /* All imagery is inlined as data URIs so this page works as a single
    self-contained file (e.g. uploaded alone to GitHub Pages). */
 var IMGS={
@@ -698,12 +754,12 @@ function renderHome(){
 }
 
 /* ================= VIEWS / NAV ================= */
-var currentView="home";
+var currentView="home",currentInfo="contact";
 function showView(name){
  currentView=name;
  $$(".view").forEach(function(v){v.classList.toggle("active",v.id==="view-"+name);});
  window.scrollTo({top:0,behavior:"instant"});
- updateHeader();observeReveals();
+ updateHeader();observeReveals();updateWaBtn();
 }
 function navigate(target){
  closeAll();
@@ -719,6 +775,7 @@ document.addEventListener("click",function(e){
  if(e.target.closest("[data-close]")){closeAll();return;}
 });
 function renderInfo(key){
+ currentInfo=key;
  var info=INFO[key]||INFO.contact;
  $("#infoWrap").innerHTML='<p class="eyebrow" style="text-align:center">Aryan Carpets</p><h1 class="serif" style="font-size:clamp(40px,6vw,64px);text-align:center;margin:14px 0 36px">'+info.title+'</h1>'+info.body;
 }
@@ -731,11 +788,13 @@ function updateHeader(){
 function closeAll(){
  ["#menuOverlay","#searchOverlay","#bagDrawer","#quickModal"].forEach(function(s){$(s).classList.remove("on");});
  $("#scrim").classList.remove("on");document.body.style.overflow="";
+ closeWA(false);updateWaBtn();
 }
 function openOverlay(sel,scrim){
  closeAll();$(sel).classList.add("on");
  if(scrim)$("#scrim").classList.add("on");
  document.body.style.overflow="hidden";
+ updateWaBtn();
 }
 var MENU=[["Home","home"],["All Carpets","collection:all"],["Woollen Carpets","collection:woollen"],["Jute Carpets","collection:jute"],["Traditional Carpets","collection:traditional"],["Contemporary Carpets","collection:contemporary"],["Our Heritage","heritage"],["Custom Rugs","custom"],["Trade & Wholesale","trade"],["Contact Us","info:contact"]];
 $("#menuLinks").innerHTML=MENU.map(function(m,i){return '<button data-nav="'+m[1]+'"><i>'+String(i+1).padStart(2,"0")+'</i>'+m[0]+'</button>';}).join("");
@@ -743,7 +802,7 @@ $("#menuBtn").addEventListener("click",function(){openOverlay("#menuOverlay");})
 $("#searchBtn").addEventListener("click",function(){openOverlay("#searchOverlay");renderSearch("");setTimeout(function(){$("#globalSearch").focus();},80);});
 $("#bagBtn").addEventListener("click",function(){renderBag();openOverlay("#bagDrawer",true);});
 $("#scrim").addEventListener("click",closeAll);
-document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(waOpen)closeWA(true);else closeAll();}});
 function renderSearch(q){
  q=q.trim().toLowerCase();
  var hits=PRODUCTS.filter(function(p){return !q||(p.name+" "+p.material+" "+CATS[p.cat].label+" "+p.colours.map(function(c){return c[0];}).join(" ")+" "+p.desc).toLowerCase().indexOf(q)>-1;}).slice(0,12);
@@ -819,9 +878,11 @@ function openQuick(id){
  +'<div class="field" style="margin-bottom:22px"><label for="qSize">Size</label><select id="qSize">'
  +SIZES.map(function(s){return '<option value="'+s.id+'"'+(s.id==="5x8"?" selected":"")+'>'+s.ft+' · '+s.cm+' — '+money(p.price*s.mult)+'</option>';}).join("")+'</select></div>'
  +'<button class="btn-solid" id="qAdd" style="width:100%">Add to Bag</button>'
+ +'<button class="btn-outline" id="qWa" style="width:100%;margin-top:10px">Enquire on WhatsApp</button>'
  +'<button class="btn" data-product="'+p.id+'" style="margin-top:10px">View Full Details →</button></div>';
  openOverlay("#quickModal",true);
  $("#qAdd").addEventListener("click",function(){addToBag(p.id,$("#qSize").value,p.colours[0][0],1);});
+ $("#qWa").addEventListener("click",function(){openWA(waProductMsg(p,$("#qSize").value,p.colours[0][0],1));});
 }
 /* ================= PRODUCT PAGE ================= */
 function openProduct(id){
@@ -864,10 +925,7 @@ function renderPDP(p){
  $("#qPlus").addEventListener("click",function(){state.pdpQty=Math.min(9,state.pdpQty+1);$("#qVal").textContent=state.pdpQty;});
  $("#addBag").addEventListener("click",function(){addToBag(p.id,state.pdpSize,p.colours[state.pdpColour][0],state.pdpQty);});
  $("#enquireBtn").addEventListener("click",function(){
-   navigate("custom");
-   $("#cNotes").value="I would like to enquire about "+p.name+" ("+p.material+"), "+sizeById(state.pdpSize).ft+", in "+p.colours[state.pdpColour][0]+".";
-   $("#cDims").value=sizeById(state.pdpSize).ft+" / "+sizeById(state.pdpSize).cm;
-   updateSummary();toast("Enquiry started for "+p.name);
+   openWA(waProductMsg(p,state.pdpSize,p.colours[state.pdpColour][0],state.pdpQty));
  });
  var gal=$("#galMain"),gimg=$("#galImg");
  gal.addEventListener("click",function(){gal.classList.toggle("zoomed");});
@@ -904,15 +962,15 @@ function renderBag(){
  }).join("");
  var sub=state.bag.reduce(function(a,i){return a+byId(i.id).price*sizeById(i.size).mult*i.qty;},0);
  foot.innerHTML='<div class="subtotal"><span>Subtotal</span><strong>'+money(sub)+'</strong></div>'
- +'<button class="btn-solid" id="checkoutBtn" style="width:100%">Checkout</button>'
- +'<p class="demo-note">Frontend demonstration — no payment is taken and no order is placed. Sample prices in '+state.currency+'.</p>';
+ +'<button class="btn-solid" id="checkoutBtn" style="width:100%">Enquire on WhatsApp</button>'
+ +'<p class="demo-note">No payment is taken here — continue on WhatsApp to confirm availability, delivery and payment. Sample prices in '+state.currency+'.</p>';
  $$("[data-bagqty]").forEach(function(b){b.addEventListener("click",function(){
   var parts=b.getAttribute("data-bagqty").split(":"),item=state.bag[+parts[0]];
   item.qty+=+parts[1];if(item.qty<1)state.bag.splice(+parts[0],1);
   refreshBadges();renderBag();
  });});
  $$("[data-bagremove]").forEach(function(b){b.addEventListener("click",function(){state.bag.splice(+b.getAttribute("data-bagremove"),1);refreshBadges();renderBag();});});
- $("#checkoutBtn").addEventListener("click",function(){toast("Demonstration checkout — thank you for exploring the prototype.");});
+ $("#checkoutBtn").addEventListener("click",function(){openWA(waBagMsg());});
 }
 /* ================= CURRENCY ================= */
 $("#curSelect").addEventListener("change",function(){
@@ -997,7 +1055,7 @@ if(!reduced){
   requestAnimationFrame(loop);
  })();
 }
-window.addEventListener("scroll",updateHeader,{passive:true});
+window.addEventListener("scroll",function(){updateHeader();updateWaBtn();},{passive:true});
 $("#exploreBtn").addEventListener("click",function(){
  document.getElementById("sec-woollen").scrollIntoView({behavior:reduced?"auto":"smooth"});
 });
@@ -1008,9 +1066,165 @@ var io=("IntersectionObserver" in window&&!reduced)?new IntersectionObserver(fun
 function observeReveals(){
  $$(".reveal:not(.in)").forEach(function(el){if(io)io.observe(el);else el.classList.add("in");});
 }
+/* ================= WHATSAPP ENQUIRY =================
+   The website is a mediator, not a store: visitors select carpets
+   here, then continue the conversation on WhatsApp. The preview
+   message is generated from the visitor's current context (section,
+   product, bag, form) each time it opens, and stays editable. */
+var waOpen=false,waInvoker=null;
+function waGeneric(){return "Hello Aryan Carpets, I'm interested in your handwoven carpets. Please share details, available sizes and prices.";}
+function waCollectionMsg(cat){
+ if(!cat||cat==="all")return waGeneric();
+ return "Hello Aryan Carpets, I'm interested in your "+CATS[cat].label+" collection. Please share details, available sizes and prices.";
+}
+function waHeritageMsg(){return "Hello Aryan Carpets, I was reading about your heritage and craftsmanship in Bhadohi. I would love to know more about your carpets — please share details.";}
+function waProductMsg(p,sizeId,colour,qty){
+ var s=sizeById(sizeId);
+ return "Hello Aryan Carpets, I'm interested in the "+p.name+" carpet ("+CATS[p.cat].label+"), size "+s.ft+" ("+s.cm+"), colour "+colour+", quantity "+qty+", listed at "+money(p.price*s.mult*qty)+". Please confirm availability and delivery details.";
+}
+function waBagMsg(){
+ if(!state.bag.length)return waGeneric();
+ var lines=state.bag.map(function(i,idx){
+  var p=byId(i.id),s=sizeById(i.size);
+  return (idx+1)+". "+p.name+" ("+CATS[p.cat].short+") — "+s.ft+", "+i.colour+", qty "+i.qty+" — "+money(p.price*s.mult*i.qty);
+ });
+ var sub=state.bag.reduce(function(a,i){return a+byId(i.id).price*sizeById(i.size).mult*i.qty;},0);
+ return "Hello Aryan Carpets, I would like to enquire about the following carpets:\n\n"+lines.join("\n")+"\n\nSubtotal: "+money(sub)+" ("+state.currency+")\n\nPlease confirm availability, delivery and payment details. Thank you!";
+}
+function waField(id){var el=$(id);return el?el.value.trim():"";}
+function waCustomMsg(){
+ var name=waField("#cName"),country=waField("#cCountry"),dims=waField("#cDims"),colours=waField("#cColours"),notes=waField("#cNotes");
+ var msg="Hello Aryan Carpets, I would like to commission a custom rug.";
+ if(name||country||dims||colours||notes){
+  var rows=[];
+  if(name)rows.push("Name: "+name);
+  if(country)rows.push("Country: "+country);
+  if(dims)rows.push("Dimensions: "+dims);
+  rows.push("Material: "+waField("#cMaterial"));
+  if(colours)rows.push("Colours: "+colours);
+  if(notes)rows.push("Details: "+notes);
+  msg+="\n\n"+rows.join("\n");
+ }
+ return msg+"\n\nPlease share the next steps, timeline and pricing.";
+}
+function waTradeMsg(){
+ var name=waField("#tName"),company=waField("#tCompany"),country=waField("#tCountry"),notes=waField("#tNotes");
+ var msg="Hello Aryan Carpets, I would like to enquire about trade & wholesale.";
+ if(name||company||country||notes){
+  var rows=[];
+  if(name)rows.push("Name: "+name);
+  if(company)rows.push("Company: "+company);
+  rows.push("I am a: "+waField("#tType"));
+  if(country)rows.push("Country: "+country);
+  rows.push("Estimated volume: "+waField("#tVolume"));
+  if(notes)rows.push("Details: "+notes);
+  msg+="\n\n"+rows.join("\n");
+ }
+ return msg+"\n\nPlease share your catalogue and trade terms.";
+}
+function waHomeSection(){
+ var mid=window.innerHeight*0.45,keys=["woollen","jute","traditional","contemporary"],i,el,r;
+ for(i=0;i<keys.length;i++){el=document.getElementById("sec-"+keys[i]);if(el){r=el.getBoundingClientRect();if(r.top<=mid&&r.bottom>=mid)return keys[i];}}
+ el=$("#view-home .heritage");
+ if(el){r=el.getBoundingClientRect();if(r.top<=mid&&r.bottom>=mid)return "heritage";}
+ return null;
+}
+function waContextMsg(){
+ if(currentView==="home"){
+  var sec=waHomeSection();
+  if(sec==="heritage")return waHeritageMsg();
+  if(sec)return waCollectionMsg(sec);
+  return waGeneric();
+ }
+ if(currentView==="collection"){
+  var mat=waField("#fMaterial"),size=waField("#fSize");
+  var msg="Hello Aryan Carpets, I'm interested in "+(state.cat!=="all"?"your "+CATS[state.cat].label+" collection":"your handwoven carpets");
+  if(mat)msg+=", in "+mat.charAt(0).toLowerCase()+mat.slice(1);
+  if(size)msg+=", size "+sizeById(size).ft;
+  return msg+". Please share details, available sizes and prices.";
+ }
+ if(currentView==="product"&&state.pdpId){
+  var p=byId(state.pdpId);
+  return waProductMsg(p,state.pdpSize,p.colours[state.pdpColour][0],state.pdpQty);
+ }
+ if(currentView==="wishlist"){
+  var items=PRODUCTS.filter(function(p){return state.wishlist[p.id];});
+  if(items.length)return "Hello Aryan Carpets, I'm interested in these carpets from my wishlist: "+items.map(function(p){return p.name;}).join(", ")+". Please share details, available sizes and prices.";
+  return waGeneric();
+ }
+ if(currentView==="custom")return waCustomMsg();
+ if(currentView==="trade")return waTradeMsg();
+ if(currentView==="heritage")return waHeritageMsg();
+ if(currentView==="info"){
+  var topics={shipping:"shipping and international delivery",returns:"returns",care:"carpet care",faq:"your carpets",contact:"your carpets"};
+  return "Hello Aryan Carpets, I have a question about "+(topics[currentInfo]||"your carpets")+". Please share details.";
+ }
+ return waGeneric();
+}
+function waAutosize(){
+ var t=$("#waText");t.style.height="auto";t.style.height=Math.min(t.scrollHeight,220)+"px";
+}
+function openWA(msg){
+ waInvoker=document.activeElement;
+ var panel=$("#waPanel"),text=$("#waText");
+ text.value=msg||waContextMsg();
+ $("#waNotice").hidden=true;
+ waOpen=true;
+ $("#waBackdrop").classList.add("on");
+ panel.classList.add("on");
+ panel.setAttribute("aria-hidden","false");
+ $("#waFab").setAttribute("aria-expanded","true");
+ document.body.style.overflow="hidden";
+ updateWaBtn();waAutosize();
+ setTimeout(function(){text.focus();try{text.setSelectionRange(0,0);}catch(e){}text.scrollTop=0;},60);
+}
+function closeWA(restoreFocus){
+ if(!waOpen)return;
+ waOpen=false;
+ $("#waBackdrop").classList.remove("on");
+ var panel=$("#waPanel");panel.classList.remove("on");panel.setAttribute("aria-hidden","true");
+ $("#waFab").setAttribute("aria-expanded","false");
+ if(!document.querySelector("#menuOverlay.on,#searchOverlay.on,#bagDrawer.on,#quickModal.on"))document.body.style.overflow="";
+ updateWaBtn();
+ if(restoreFocus){
+  var target=(waInvoker&&document.contains(waInvoker))?waInvoker:$("#waFab");
+  if(target&&target.focus)target.focus();
+ }
+ waInvoker=null;
+}
+function updateWaBtn(){
+ var fab=$("#waFab");if(!fab)return;
+ var overlayOpen=!!document.querySelector("#menuOverlay.on,#searchOverlay.on,#bagDrawer.on,#quickModal.on");
+ var show=!waOpen&&!overlayOpen;
+ if(show&&currentView==="home"){
+  var hero=$("#hero");
+  show=!!hero&&hero.getBoundingClientRect().bottom<window.innerHeight*0.3;
+ }
+ fab.classList.toggle("show",show);
+}
+$("#waFab").addEventListener("click",function(){openWA();});
+$("#waClose").addEventListener("click",function(){closeWA(true);});
+$("#waBackdrop").addEventListener("click",function(){closeWA(true);});
+$("#waText").addEventListener("input",waAutosize);
+$("#waContinue").addEventListener("click",function(){
+ var text=$("#waText").value.trim();
+ if(!text){$("#waText").focus();return;}
+ if(WHATSAPP_NUMBER){
+  window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(text),"_blank","noopener");
+ }else{
+  $("#waNotice").hidden=false;
+ }
+});
+$("#waPanel").addEventListener("keydown",function(e){
+ if(e.key!=="Tab")return;
+ var first=$("#waClose"),last=$("#waContinue");
+ if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+});
+window.addEventListener("resize",updateWaBtn,{passive:true});
 /* ================= INIT ================= */
 $("#year").textContent=new Date().getFullYear();
-buildFilters();setCategory("all");renderHome();renderWishlist();updateSummary();refreshBadges();updateHeader();observeReveals();
+buildFilters();setCategory("all");renderHome();renderWishlist();updateSummary();refreshBadges();updateHeader();observeReveals();updateWaBtn();
 </script>
 </body>
 </html>
